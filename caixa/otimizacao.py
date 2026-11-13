@@ -31,7 +31,22 @@ def escolher_x_otimo(A, B):
 
     raise ValueError("Nenhuma raiz pertence ao domínio 0 < x < min(A, B) / 2.")
 
+def confirmar_maximo(A, B, x):
+    """Devolve V''(x) e True se for máximo (V'' < 0)."""
+    d2 = 24 * x - 4 * (A + B)
+    return d2, d2 < 0
 
-if __name__ == "__main__":
-    print("Raízes para A = B = 12:", calcular_raizes(12, 12))
-    print("x ótimo para A = B = 12:", escolher_x_otimo(12, 12))
+
+def resolver_caixa(A, B):
+    """Resultado completo da otimização para uma chapa A x B."""
+    x = escolher_x_otimo(A, B)
+    d2, eh_maximo = confirmar_maximo(A, B, x)
+    return {
+        "x": x,
+        "volume": x * (A - 2 * x) * (B - 2 * x),
+        "d2": d2,
+        "eh_maximo": eh_maximo,
+        "base_A": A - 2 * x,
+        "base_B": B - 2 * x,
+        "altura": x,
+    }
