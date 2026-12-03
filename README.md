@@ -1,6 +1,6 @@
 # Otimização da caixa aberta
 
-Código que acompanha o artigo **"Otimização de Volume e Aproveitamento de Material em Embalagens via Cálculo Diferencial"** (UFFS, Ciência da Computação, Seminários de Cálculo I).
+Código que acompanha o artigo **"Otimização de Volume e Aproveitamento de Material em Embalagens via Cálculo Diferencial"**
 
 ## O problema
 
